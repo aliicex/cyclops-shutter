@@ -12,17 +12,31 @@ A lightweight Linux Mint Cinnamon panel applet to toggle your webcam on or off a
 
 ## Installation
 
-### Manual Install
+### Option 1: Official Cinnamon Spices (Recommended)
+1. Open **System Settings → Applets**.
+2. Switch to the **Download** tab and click the **Refresh** button at the bottom to update the applet cache.
+3. Search for **Cyclops Shutter** and click the **Install** icon.
+4. Switch to the **Manage** tab, select **Cyclops Shutter**, and click **`+`** to add it to your panel.
+
+### Option 2: Manual / Development Install
 1. Clone this repository:
    ```bash
    git clone https://github.com/aliicex/cyclops-shutter
    cd cyclops-shutter
    ```
-2. Copy the applet to your local Cinnamon applets directory:
+2. Copy (or symlink for development) the applet to your local Cinnamon applets directory:
    ```bash
    cp -r files/cyclops-shutter@aliicex ~/.local/share/cinnamon/applets/
    ```
-3. Open **System Settings → Applets**, find **Cyclops Shutter**, and click **+** to add it to your panel.
+3. Open **System Settings → Applets**, find **Cyclops Shutter**, and click **`+`** to add it to your panel.
+
+### Switching from a Development Symlink to the Official Version
+If you previously symlinked the repository for local testing and want to switch to the official Cinnamon Spices release:
+1. Remove the symlink (omit `-r` and any trailing slash so only the link is deleted):
+   ```bash
+   rm ~/.local/share/cinnamon/applets/cyclops-shutter@aliicex
+   ```
+2. Follow **Option 1** above to install from **System Settings → Applets → Download**. Your existing configuration in `~/.config/cinnamon/spices/cyclops-shutter@aliicex/` will carry over automatically.
 
 ## Optional: Passwordless Toggling
 By default, Linux requires root privileges to load or unload kernel modules, which triggers a system authentication prompt (`pkexec`) whenever you toggle the webcam.
